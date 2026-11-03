@@ -15,6 +15,7 @@ scratch/
 *.docs
 *.pptx
 *.html
+*.zip
 !docs/
 !docs/**
 

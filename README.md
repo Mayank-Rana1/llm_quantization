@@ -19,6 +19,7 @@
 | :--- | :--- | :--- |
 | **Official B.Tech Report** | [`docs/Project_Report.docx`](docs/Project_Report.docx) | Official submission document formatted strictly to IIIT Bhopal guidelines (16/14/12pt fonts, 1.15 line spacing, 30 IEEE citations). |
 | **Presentation Deck** | [`docs/Presentation_Slides.pptx`](docs/Presentation_Slides.pptx) | Official 9-slide presentation deck following the mandatory departmental evaluation sequence. |
+| **High-Res Figures (ZIP)** | [`docs/Project_High_Resolution_Figures.zip`](docs/Project_High_Resolution_Figures.zip) | Complete archive of publication-ready PNG (up to 6300×1500) and SVG vector diagrams. |
 | **PyTorch Training Engine** | [`train.py`](train.py) & [`quantizer.py`](quantizer.py) | Dynamic TernarySTE with absmean scaling and Straight-Through Estimator optimization. |
 | **Multi-Task KD Loss** | [`kd_loss.py`](kd_loss.py) | Hybrid cross-entropy and temperature-scaled KL divergence with causal padding token masking. |
 | **Experimental Datasets** | HuggingFace Hub | Balanced 30,000-sample mixture: [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories) (60%), [WikiText-103](https://huggingface.co/datasets/Salesforce/wikitext) (20%), [Alpaca](https://huggingface.co/datasets/tatsu-lab/alpaca) (20%). |
