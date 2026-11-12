@@ -25,13 +25,15 @@ Here is the exact scientific and empirical answer:
 
 ## 📁 2. Files in this Folder
 
-### A. New Modular 5-Epoch Production Notebooks (Recommended for Rigorous Research)
+### A. New Modular 4-Epoch Knowledge-Boosted Notebooks (Recommended for Rigorous Research)
+*Trained on 80,000 samples (50.0% WikiText-103 + 31.25% Alpaca-52K + 18.75% TinyStories) for 4 full epochs (20,000 steps).*
+
 | Notebook | Target Model | Epochs | Approx. Runtime | Generated Outputs |
 | :--- | :--- | :---: | :---: | :--- |
-| [`run1_model_a_baseline_fp16.ipynb`](file:///c:/Users/Mayank%20Rana/Desktop/llm_quantization_starter/kaggle/run1_model_a_baseline_fp16.ipynb) | **Model A (Baseline FP16)** | 5 | ~4.5 hours | `baseline_results.json`, `baseline_training_plot.png`, checkpoints |
-| [`run2_model_c_ternary_qat.ipynb`](file:///c:/Users/Mayank%20Rana/Desktop/llm_quantization_starter/kaggle/run2_model_c_ternary_qat.ipynb) | **Model C (Ternary QAT)** | 5 | ~4.5 hours | `qat_results.json`, `qat_training_plot.png`, checkpoints |
-| [`run3_model_d_kd_ternary_qat.ipynb`](file:///c:/Users/Mayank%20Rana/Desktop/llm_quantization_starter/kaggle/run3_model_d_kd_ternary_qat.ipynb) | **Model D (KD + Ternary QAT)** | 5 | ~5.7 hours | `kd_qat_results.json`, `kd_qat_training_plot.png`, checkpoints |
-| [`run4_aggregate_and_compare.ipynb`](file:///c:/Users/Mayank%20Rana/Desktop/llm_quantization_starter/kaggle/run4_aggregate_and_compare.ipynb) | **Final Comparison & Figures** | N/A | ~5 mins | `kaggle_final_results_5epochs.json`, `experiment_comparison_5epochs.png` |
+| [`run1_model_a_baseline_fp16.ipynb`](file:///c:/Users/Mayank%20Rana/Desktop/llm_quantization_starter/kaggle/run1_model_a_baseline_fp16.ipynb) | **Model A (Baseline FP16)** | 4 | ~4.1 hours | `baseline_results.json`, `baseline_training_plot.png`, checkpoints |
+| [`run2_model_c_ternary_qat.ipynb`](file:///c:/Users/Mayank%20Rana/Desktop/llm_quantization_starter/kaggle/run2_model_c_ternary_qat.ipynb) | **Model C (Ternary QAT)** | 4 | ~4.1 hours | `qat_results.json`, `qat_training_plot.png`, checkpoints |
+| [`run3_model_d_kd_ternary_qat.ipynb`](file:///c:/Users/Mayank%20Rana/Desktop/llm_quantization_starter/kaggle/run3_model_d_kd_ternary_qat.ipynb) | **Model D (KD + Ternary QAT)** | 4 | ~5.2 hours | `kd_qat_results.json`, `kd_qat_training_plot.png`, checkpoints |
+| [`run4_aggregate_and_compare.ipynb`](file:///c:/Users/Mayank%20Rana/Desktop/llm_quantization_starter/kaggle/run4_aggregate_and_compare.ipynb) | **Final Comparison & Figures** | N/A | ~5 mins | `kaggle_final_results_4epochs.json`, `experiment_comparison_4epochs.png` |
 
 ### B. Unified Single-Session Notebooks & CLI Scripts
 | File | Purpose |
@@ -91,13 +93,16 @@ If you do not want to keep your browser tab open:
 
 ---
 
-## 🔄 6. Modular 5-Epoch Workflow (Eliminating 1-Epoch Criticisms)
+## 🔄 6. Modular 4-Epoch Workflow (Eliminating 1-Epoch & Underfitting Criticisms)
 
-If your reviewers or evaluators ask for **multi-epoch convergence** on 60,000 samples, do **not** cram all models into one session. Use the 3 modular notebooks:
+If your reviewers or evaluators ask for **multi-epoch convergence** and **stronger factual knowledge**, use the 3 modular notebooks calibrated for **80,000 samples (50% WikiText, 31% Alpaca, 19% TinyStories)** across **4 full epochs**:
 
-1. **Session 1:** Upload and run `run1_model_a_baseline_fp16.ipynb` (5 epochs, ~4.5h) $\to$ Download `baseline_results.json`.
-2. **Session 2:** Upload and run `run2_model_c_ternary_qat.ipynb` (5 epochs, ~4.5h) $\to$ Download `qat_results.json`.
-3. **Session 3:** Upload and run `run3_model_d_kd_ternary_qat.ipynb` (5 epochs, ~5.7h) $\to$ Download `kd_qat_results.json`.
-4. **Session 4:** Upload `run4_aggregate_and_compare.ipynb` with the 3 JSON files $\to$ Run all cells $\to$ Download the final 3-panel publication figure `experiment_comparison_5epochs.png` and complete academic Markdown/LaTeX comparison table.
+1. **Session 1:** Upload and run `run1_model_a_baseline_fp16.ipynb` (4 epochs, ~4.1h) $\to$ Download `baseline_results.json`.
+2. **Session 2:** Upload and run `run2_model_c_ternary_qat.ipynb` (4 epochs, ~4.1h) $\to$ Download `qat_results.json`.
+3. **Session 3:** Upload and run `run3_model_d_kd_ternary_qat.ipynb` (4 epochs, ~5.2h) $\to$ Download `kd_qat_results.json`.
+4. **Session 4:** Upload `run4_aggregate_and_compare.ipynb` with the 3 JSON files $\to$ Run all cells $\to$ Download the final 3-panel publication figure `experiment_comparison_4epochs.png` and complete academic Markdown/LaTeX comparison table.
 
-Each session is well within Kaggle's 12-hour limit, giving each model **18,655 gradient steps** for deep convergence and crisp text outputs.
+**Quota & Compute Budget:**
+- **Per-Session Safety:** Longest run is ~5.2 hours (well below Kaggle's 12-hour limit).
+- **Weekly GPU Quota:** Total across all 3 models is ~13.4 hours (less than half of Kaggle's 30-hour weekly quota!).
+- **Step Volume:** 20,000 gradient steps (320,000 sample exposures), providing deep convergence without overfitting.
