@@ -48,4 +48,11 @@ checkpoints/test_packed_manifest.json
 results/HONEST_MEMORY_FOOTPRINT_ANALYSIS.md
 results/extended_evaluation_results.json
 results/honest_model_size_manifest.json
+# Deliverable archives (keep only figures zip tracked)
+docs/llm_quantization_code.zip
+docs/llm_quantization_full_project.zip
+*.ipynb_checkpoints
+*executed.ipynb
+run_experiments_kaggle.ipynb
+
 results/unified_benchmark_results.json

@@ -25,9 +25,18 @@ Here is the exact scientific and empirical answer:
 
 ## 📁 2. Files in this Folder
 
+### A. New Modular 5-Epoch Production Notebooks (Recommended for Rigorous Research)
+| Notebook | Target Model | Epochs | Approx. Runtime | Generated Outputs |
+| :--- | :--- | :---: | :---: | :--- |
+| [`run1_model_a_baseline_fp16.ipynb`](file:///c:/Users/Mayank%20Rana/Desktop/llm_quantization_starter/kaggle/run1_model_a_baseline_fp16.ipynb) | **Model A (Baseline FP16)** | 5 | ~4.5 hours | `baseline_results.json`, `baseline_training_plot.png`, checkpoints |
+| [`run2_model_c_ternary_qat.ipynb`](file:///c:/Users/Mayank%20Rana/Desktop/llm_quantization_starter/kaggle/run2_model_c_ternary_qat.ipynb) | **Model C (Ternary QAT)** | 5 | ~4.5 hours | `qat_results.json`, `qat_training_plot.png`, checkpoints |
+| [`run3_model_d_kd_ternary_qat.ipynb`](file:///c:/Users/Mayank%20Rana/Desktop/llm_quantization_starter/kaggle/run3_model_d_kd_ternary_qat.ipynb) | **Model D (KD + Ternary QAT)** | 5 | ~5.7 hours | `kd_qat_results.json`, `kd_qat_training_plot.png`, checkpoints |
+| [`run4_aggregate_and_compare.ipynb`](file:///c:/Users/Mayank%20Rana/Desktop/llm_quantization_starter/kaggle/run4_aggregate_and_compare.ipynb) | **Final Comparison & Figures** | N/A | ~5 mins | `kaggle_final_results_5epochs.json`, `experiment_comparison_5epochs.png` |
+
+### B. Unified Single-Session Notebooks & CLI Scripts
 | File | Purpose |
 | :--- | :--- |
-| [`run_experiments_kaggle.ipynb`](file:///c:/Users/Mayank%20Rana/Desktop/llm_quantization_starter/kaggle/run_experiments_kaggle.ipynb) | **Recommended:** Complete self-contained Jupyter Notebook for Kaggle. Upload and click **"Run All"** or **"Save & Run All (Commit)"**. Trains Models A, B, C, D, benchmarks all 3 datasets, plots loss curves, and generates Markdown/LaTeX tables. |
+| [`run_experiments_kaggle.ipynb`](file:///c:/Users/Mayank%20Rana/Desktop/llm_quantization_starter/kaggle/run_experiments_kaggle.ipynb) | Unified 4-model factorial notebook (runs all 4 models sequentially in one session). |
 | [`train_kaggle.py`](file:///c:/Users/Mayank%20Rana/Desktop/llm_quantization_starter/kaggle/train_kaggle.py) | Modular CLI training script with AMP FP16, dynamic scale $\Delta$, and periodic intermediate checkpointing every 250 steps. |
 | [`evaluate_kaggle.py`](file:///c:/Users/Mayank%20Rana/Desktop/llm_quantization_starter/kaggle/evaluate_kaggle.py) | Tri-dataset evaluation benchmark (`TinyStories`, `WikiText-103`, `Alpaca-52K`), computing Perplexity, footprint in MB, and tokens/sec throughput. |
 | [`run_all_experiments.py`](file:///c:/Users/Mayank%20Rana/Desktop/llm_quantization_starter/kaggle/run_all_experiments.py) | Master CLI runner automating sequential training and evaluation across all models. |
@@ -79,3 +88,16 @@ If you do not want to keep your browser tab open:
      - `kaggle_final_results.json`
      - `experiment_comparison.png`
      - Model checkpoints in `/kaggle/working/checkpoints/`
+
+---
+
+## 🔄 6. Modular 5-Epoch Workflow (Eliminating 1-Epoch Criticisms)
+
+If your reviewers or evaluators ask for **multi-epoch convergence** on 60,000 samples, do **not** cram all models into one session. Use the 3 modular notebooks:
+
+1. **Session 1:** Upload and run `run1_model_a_baseline_fp16.ipynb` (5 epochs, ~4.5h) $\to$ Download `baseline_results.json`.
+2. **Session 2:** Upload and run `run2_model_c_ternary_qat.ipynb` (5 epochs, ~4.5h) $\to$ Download `qat_results.json`.
+3. **Session 3:** Upload and run `run3_model_d_kd_ternary_qat.ipynb` (5 epochs, ~5.7h) $\to$ Download `kd_qat_results.json`.
+4. **Session 4:** Upload `run4_aggregate_and_compare.ipynb` with the 3 JSON files $\to$ Run all cells $\to$ Download the final 3-panel publication figure `experiment_comparison_5epochs.png` and complete academic Markdown/LaTeX comparison table.
+
+Each session is well within Kaggle's 12-hour limit, giving each model **18,655 gradient steps** for deep convergence and crisp text outputs.
