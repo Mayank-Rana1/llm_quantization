@@ -25,6 +25,7 @@
 | **2-Bit Packing & C++ Kernel** | [`bit_packing_kernel.py`](bit_packing_kernel.py) & [`kernels/ternary_gemm.cpp`](kernels/ternary_gemm.cpp) | Bit-exact 4-weights-per-byte `uint8` packer and multiplication-free scalar GEMV reference kernel. |
 | **Experimental Datasets** | HuggingFace Hub | Knowledge-boosted 80,000-sample mixture: [WikiText-103](https://huggingface.co/datasets/Salesforce/wikitext) (50.0% / 40K), [Alpaca-52K](https://huggingface.co/datasets/tatsu-lab/alpaca) (31.25% / 25K), [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories) (18.75% / 15K). |
 | **Empirical Results** | [`results/`](results/) | Final 4-epoch benchmark tables, 20,000-step training histories, loss curves, and evaluation reports. |
+| **Executed Training Notebooks** | [`Notebook_Kaggle/`](Notebook_Kaggle/) | Complete executed Kaggle notebooks (Models A, C, and D) with full T4 GPU training logs, outputs, and plots. |
 | **Proof of Work Archive** | [`proof_of_work/`](proof_of_work/) | Raw Kaggle Run #3 JSON outputs, executed Run #2 notebook logs, and earlier milestone artifacts. |
 
 ---
@@ -226,6 +227,11 @@ llm_quantization/
 │   ├── evaluate_kaggle.py                 # Tri-dataset perplexity & throughput evaluator
 │   └── run_all_experiments.py             # Automated factorial experiment runner
 │
+├── Notebook_Kaggle/                       # Executed Kaggle training notebooks (with saved outputs)
+│   ├── model-a-smollm-135m-fp16.ipynb     # Executed Model A training logs, plots & eval outputs
+│   ├── model-c-ternary-qat-1-58-bit.ipynb # Executed Model C training logs, plots & eval outputs
+│   └── model-d-kd-ternary-qat-1-58-bit.ipynb # Executed Model D training logs, plots & eval outputs
+│
 └── proof_of_work/                         # Preserved experimental records & raw logs
     ├── README.md                          # Chronological lineage archive (Run #1 -> Run #3)
     ├── kaggle_4epoch_raw_results/         # Raw JSON downloads from Kaggle Runs 1, 2, and 3
@@ -253,9 +259,14 @@ python train.py
 python bit_packing_kernel.py
 ```
 
-### 3. Full 4-Epoch Benchmark Reproduction (Kaggle GPU)
+### 3. Full 4-Epoch Benchmark Reproduction & Training Logs (Kaggle GPU)
 
-Execute the 3 modular 4-epoch notebooks on Kaggle (T4 GPU) over the 80,000-sample knowledge-boosted mixture, then aggregate:
+To inspect the complete step-by-step training logs, loss plots, and cell outputs directly without re-running GPU training, view the executed notebooks in [`Notebook_Kaggle/`](Notebook_Kaggle/):
+- [`Notebook_Kaggle/model-a-smollm-135m-fp16.ipynb`](Notebook_Kaggle/model-a-smollm-135m-fp16.ipynb) — Executed Model A (FP16 Baseline)
+- [`Notebook_Kaggle/model-c-ternary-qat-1-58-bit.ipynb`](Notebook_Kaggle/model-c-ternary-qat-1-58-bit.ipynb) — Executed Model C (Ternary QAT)
+- [`Notebook_Kaggle/model-d-kd-ternary-qat-1-58-bit.ipynb`](Notebook_Kaggle/model-d-kd-ternary-qat-1-58-bit.ipynb) — Executed Model D (KD + Ternary QAT)
+
+To re-run the 3 modular 4-epoch notebooks on Kaggle (T4 GPU) over the 80,000-sample knowledge-boosted mixture and aggregate:
 1. [`kaggle/run1_model_a_baseline_fp16.ipynb`](kaggle/run1_model_a_baseline_fp16.ipynb) $\to$ `baseline_results.json`
 2. [`kaggle/run2_model_c_ternary_qat.ipynb`](kaggle/run2_model_c_ternary_qat.ipynb) $\to$ `qat_results.json`
 3. [`kaggle/run3_model_d_kd_ternary_qat.ipynb`](kaggle/run3_model_d_kd_ternary_qat.ipynb) $\to$ `kd_qat_results.json`
