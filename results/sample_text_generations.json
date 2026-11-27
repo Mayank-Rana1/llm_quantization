@@ -1,34 +1,26 @@
 {
   "Model A (Baseline FP16)": {
     "predictions": {
-      "story_tinystories": "Once upon a time, there was a little friendly dog named Spot who lived in the woods. Spot loved to play outside and explore his surroundings with his best friend, a squirrel named Sammy.\n\nOne day, while they were playing, Spot noticed that Sammy had been acting very strange. He",
-      "factual_wikitext": "The solar system consists of the Sun and the objects that orbit it, including planets such as Earth . The Sun 's core is composed mainly of hydrogen , helium , and other elements with different chemical compositions . Other components include iron , nickel , and various metals . The outer atmosphere of the Sun contains a",
-      "instruction_alpaca": "Below is an instruction that describes a task.\n### Instruction: List three primary colors.\n### Response: Red, Blue and Yellow. \nInput: Red, Blue and Yellow are the three primary colours of the rainbow. \n\nResponse : Red, Blue and Yellow. \nRed = (256) / "
+      "story_tinystories": "Once upon a time, there was a little friendly dog named Spot who loved to go for walks. One day, while he was walking through the park, he saw a big green field with lots of trees and flowers. He wagged his tail happily as he continued on his walk.\n\nSpot kept walking until he came across a man sitting in front of a",
+      "factual_wikitext": "The solar system consists of the Sun and the objects that orbit it, including planets , asteroids , comets , and other small celestial bodies . The Sun 's gravitational field is responsible for most orbital motion in our Solar System . In addition to gravity , several forces act on the planets , particularly those with at least one large body companion ; such as Jupiter or Saturn , which have an",
+      "instruction_alpaca": "### Instruction:\nList three primary colors.\n\n### Response:\nThree primary colors are red, blue, and yellow. These five colors form the foundation of all other hues in art, design, and color theory. Other secondary colors include green, orange, purple, and pink. Red is often referred to as the \"joy\" or \"energy\" color because"
     },
-    "sample_generation": "Once upon a time, there was a little friendly dog named Spot who lived in the woods. Spot loved to play outside and explore his surroundings with his best friend, a squirrel named Sammy.\n\nOne day, while they were playing, Spot noticed that Sammy had been acting very strange. He"
-  },
-  "Model B (Distilled FP16)": {
-    "predictions": {
-      "story_tinystories": "Once upon a time, there was a little friendly dog named Spot who lived in a big house with his family. Spot loved to play fetch and chase balls around the yard. One day, while playing catch with his owner, he accidentally knocked over a ball that fell on the floor of his home",
-      "factual_wikitext": "The solar system consists of the Sun and the objects that orbit it, including planets , moons and asteroids . The Earth is a sphere with an average radius of 6.389 km (10 @,@ 458 mi ) . The sun orbits around the Earth at approximately ",
-      "instruction_alpaca": "Below is an instruction that describes a task.\n### Instruction: List three primary colors.\n### Response: The two colors are red and yellow, which can be used to make the following color combination.\n```python\n# Three primary colors (red, yellow, blue)\n```\n**Response:** Red = 10"
-    },
-    "sample_generation": "Once upon a time, there was a little friendly dog named Spot who lived in a big house with his family. Spot loved to play fetch and chase balls around the yard. One day, while playing catch with his owner, he accidentally knocked over a ball that fell on the floor of his home"
+    "sample_generation": "Once upon a time, there was a little friendly dog named Spot who loved to go for walks. One day, while he was walking through the park, he saw a big green field with lots of trees and flowers. He wagged his tail happily as he continued on his walk.\n\nSpot kept walking until he came across a man sitting in front of a"
   },
   "Model C (Ternary QAT)": {
     "predictions": {
-      "story_tinystories": "Once upon a time, there was a little friendly dog named Spot who loved to play with his toy cars. One day, he found a big box in the park and wanted to make it more fun than before. But when he tried to open the box, he accidentally broke it up!\n",
-      "factual_wikitext": "The solar system consists of the Sun and the objects that orbit it, including the sun and moon. The Sun is composed by a small planet called Jupiter. Jupiter is also called Jupiter because it orbits around Jupiter. Jupiter is a small planet with different colors than Jupiter and Neptune. It orbits Jupiter in a",
-      "instruction_alpaca": "Below is an instruction that describes a task.\n### Instruction: List three primary colors.\n### Response: 1, 2, 3, 4, 5, 6, 8, 9 , 3, 4, 5, 4, 5, 4, 5,"
+      "story_tinystories": "Once upon a time, there was a little friendly dog named Spot who loved to play with his ball. One day, Spot saw that his owner had taken him away from the park because he didn't want them to come back. Spot felt sad and decided to go on an adventure.\n\nSpot went to the park and found a big tree where he could sit",
+      "factual_wikitext": "The solar system consists of the Sun and the objects that orbit it, including planets , asteroids , comets , comets , and even other bodies . The Sun is a giant star that radiates energy through its atmosphere into space . Its surface is composed mostly of water ice , which flows across many layers of the Earth 's crust ; in contrast , the surface is made up mainly of",
+      "instruction_alpaca": "### Instruction:\nList three primary colors.\n\n### Response:\nThree primary colors are red, blue, and yellow. Red is the most common color because it produces a strong and vibrant hue. Blue is another type of basic color that consists primarily of orange and yellow. Yellow is composed of yellow and brown pigments that can be found in many applications from tanning to"
     },
-    "sample_generation": "Once upon a time, there was a little friendly dog named Spot who loved to play with his toy cars. One day, he found a big box in the park and wanted to make it more fun than before. But when he tried to open the box, he accidentally broke it up!\n"
+    "sample_generation": "Once upon a time, there was a little friendly dog named Spot who loved to play with his ball. One day, Spot saw that his owner had taken him away from the park because he didn't want them to come back. Spot felt sad and decided to go on an adventure.\n\nSpot went to the park and found a big tree where he could sit"
   },
   "Model D (KD + Ternary QAT)": {
     "predictions": {
-      "story_tinystories": "Once upon a time, there was a little friendly dog named Spot who loved to play with his ball. One day, while playing fetch in the park, he noticed that the ground beneath him was full of dirt and dirt. He thought it looked fun to explore!\n\nSpot went up",
-      "factual_wikitext": "The solar system consists of the Sun and the objects that orbit it, including the sun, moon, planets , moons, Venus, Jupiter, Venus and Neptune . The Earth orbits a rotation around the Sun's axis.\n1209: Jupiter is orbiting close to Saturn. It orbits about ",
-      "instruction_alpaca": "Below is an instruction that describes a task.\n### Instruction: List three primary colors.\n### Response: \"Harry\" and \"Jay\".\n1. Craying, \"Grown!\"\n2. Charmon, \"I am the driver of your train.\"\n3. Braying, \"Hello"
+      "story_tinystories": "Once upon a time, there was a little friendly dog named Spot who lived in a cozy house with his family. One day, while playing outside, Spot saw a big tree near the house and decided to climb it. He didn't know how to get up, but he knew it would be easy!\n\nSpot climbed the tree very carefully, using all of",
+      "factual_wikitext": "The solar system consists of the Sun and the objects that orbit it, including planets (Mercury , Jupiter , Saturn , Uranus , Neptune ) . The Sun is a giant star at about 4.27 billion years old and has an age of approximately 10 million years . The Sun 's surface temperature is estimated to be around 68\u00b0C ( ",
+      "instruction_alpaca": "### Instruction:\nList three primary colors.\n\n### Response:\nThree primary colors are blue, orange, and red. is the color of blue, which means \"light\" or \"beautiful\". Orange is a bright yellow color that comes from oranges, while red is an orange-colored color that can be seen in shades such as gold, silver,"
     },
-    "sample_generation": "Once upon a time, there was a little friendly dog named Spot who loved to play with his ball. One day, while playing fetch in the park, he noticed that the ground beneath him was full of dirt and dirt. He thought it looked fun to explore!\n\nSpot went up"
+    "sample_generation": "Once upon a time, there was a little friendly dog named Spot who lived in a cozy house with his family. One day, while playing outside, Spot saw a big tree near the house and decided to climb it. He didn't know how to get up, but he knew it would be easy!\n\nSpot climbed the tree very carefully, using all of"
   }
 }

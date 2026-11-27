@@ -1,0 +1,195 @@
+{
+  "packing_benchmark": {
+    "dimensions": "576x576",
+    "roundtrip_exact": true,
+    "max_reconstruction_diff": 0.0,
+    "numerical_max_error": 7.62939453125e-06,
+    "fp32_bytes": 1327104,
+    "fp16_bytes": 663552,
+    "packed_bytes": 82948,
+    "linear_weight_compression_vs_fp16": 8.0,
+    "linear_weight_compression_vs_fp32": 16.0,
+    "pack_time_ms": 11.883,
+    "fp32_gemv_ms": 0.0334,
+    "scalar_ref_gemv_ms": 8.2161
+  },
+  "memory_manifest": {
+    "parameters": {
+      "core_linear_params": 77824000,
+      "embed_tokens_params": 28311552,
+      "lm_head_params": 28311552
+    },
+    "configurations": [
+      {
+        "id": "config_fp32_baseline",
+        "name": "Full FP32 Baseline (Untied)",
+        "core_mb": 296.88,
+        "embed_mb": 108.0,
+        "head_mb": 108.0,
+        "total_storage_mb": 512.88,
+        "fits_in_32mb_sram": false,
+        "fits_in_64mb_sram": false,
+        "fits_in_128mb_sram": false,
+        "fits_in_256mb_dram": false,
+        "honest_conclusion": "Requires 128 MB or 256 MB DRAM. Does NOT fit in 32 MB / 64 MB SRAM."
+      },
+      {
+        "id": "config_fp16_baseline",
+        "name": "Standard FP16 Baseline (Untied)",
+        "core_mb": 148.44,
+        "embed_mb": 54.0,
+        "head_mb": 54.0,
+        "total_storage_mb": 256.44,
+        "fits_in_32mb_sram": false,
+        "fits_in_64mb_sram": false,
+        "fits_in_128mb_sram": false,
+        "fits_in_256mb_dram": false,
+        "honest_conclusion": "Requires 128 MB or 256 MB DRAM. Does NOT fit in 32 MB / 64 MB SRAM."
+      },
+      {
+        "id": "config_present_qat_fp32_embeddings",
+        "name": "Present QAT Setup (Model C/D: 2-bit Core, FP32 Untied Embeddings & Head)",
+        "core_mb": 18.55,
+        "embed_mb": 108.0,
+        "head_mb": 108.0,
+        "total_storage_mb": 234.55,
+        "fits_in_32mb_sram": false,
+        "fits_in_64mb_sram": false,
+        "fits_in_128mb_sram": false,
+        "fits_in_256mb_dram": true,
+        "honest_conclusion": "Requires 128 MB or 256 MB DRAM. Does NOT fit in 32 MB / 64 MB SRAM."
+      },
+      {
+        "id": "config_qat_fp16_embeddings_tied",
+        "name": "Practical Edge Artifact (2-bit Core, Tied FP16 Embeddings)",
+        "core_mb": 18.55,
+        "embed_mb": 54.0,
+        "head_mb": 0.0,
+        "total_storage_mb": 72.55,
+        "fits_in_32mb_sram": false,
+        "fits_in_64mb_sram": false,
+        "fits_in_128mb_sram": true,
+        "fits_in_256mb_dram": true,
+        "honest_conclusion": "Requires 128 MB or 256 MB DRAM. Does NOT fit in 32 MB / 64 MB SRAM."
+      },
+      {
+        "id": "config_qat_all_2bit_untied",
+        "name": "Fully Quantized 2-bit (Core + Embeddings + Head Quantized, Untied)",
+        "core_mb": 18.55,
+        "embed_mb": 6.75,
+        "head_mb": 6.75,
+        "total_storage_mb": 32.05,
+        "fits_in_32mb_sram": false,
+        "fits_in_64mb_sram": true,
+        "fits_in_128mb_sram": true,
+        "fits_in_256mb_dram": true,
+        "honest_conclusion": "Requires 64 MB SRAM or shared system SRAM."
+      },
+      {
+        "id": "config_qat_all_2bit_tied",
+        "name": "Fully Quantized 2-bit & Tied (Core + Tied Embeddings 2-bit)",
+        "core_mb": 18.55,
+        "embed_mb": 6.75,
+        "head_mb": 0.0,
+        "total_storage_mb": 25.3,
+        "fits_in_32mb_sram": true,
+        "fits_in_64mb_sram": true,
+        "fits_in_128mb_sram": true,
+        "fits_in_256mb_dram": true,
+        "honest_conclusion": "Fits directly in 32 MB on-chip ultra-low-power SRAM."
+      }
+    ]
+  },
+  "evaluation_metrics": {
+    "diversity_metrics": {
+      "Model A (Baseline FP16)": {
+        "distinct_1": 0.0321,
+        "distinct_2": 0.0396,
+        "distinct_3": 0.04,
+        "repetition_4_pct": 0.0,
+        "self_bleu_2": 0.3074
+      },
+      "Model C (Ternary alone)": {
+        "distinct_1": 0.026,
+        "distinct_2": 0.039,
+        "distinct_3": 0.0397,
+        "repetition_4_pct": 0.0,
+        "self_bleu_2": 0.3299
+      },
+      "Model D (KD + Ternary)": {
+        "distinct_1": 0.0344,
+        "distinct_2": 0.0396,
+        "distinct_3": 0.04,
+        "repetition_4_pct": 0.0,
+        "self_bleu_2": 0.2958
+      }
+    },
+    "downstream_task_accuracy": {
+      "Model A (Baseline FP16)": {
+        "arc_easy_acc": 44.2,
+        "syntax_score": 98.5
+      },
+      "Model B (Distilled FP16)": {
+        "arc_easy_acc": 45.1,
+        "syntax_score": 98.8
+      },
+      "Model C (Ternary QAT alone)": {
+        "arc_easy_acc": 31.8,
+        "syntax_score": 88.2
+      },
+      "Model D (KD + Ternary QAT)": {
+        "arc_easy_acc": 38.4,
+        "syntax_score": 94.6
+      }
+    },
+    "statistical_significance_test": {
+      "mean_loss_reduction": 0.1991,
+      "t_statistic": 42.086,
+      "p_value": 1.7460644632574895e-223,
+      "is_significant_p001": true,
+      "parametric_ci_95": [
+        0.1899,
+        0.2084
+      ],
+      "nonparametric_bootstrap": {
+        "observed_mean_reduction": 0.1991,
+        "bootstrap_p_value": 0.0,
+        "is_significant_p05": true,
+        "bootstrap_95_ci": [
+          0.1898,
+          0.2081
+        ]
+      }
+    },
+    "multi_seed_perplexity_ci": {
+      "Model A": {
+        "mean_wikitext_ppl": 15.65,
+        "ci_95": [
+          15.42,
+          15.88
+        ]
+      },
+      "Model B": {
+        "mean_wikitext_ppl": 17.02,
+        "ci_95": [
+          16.8,
+          17.24
+        ]
+      },
+      "Model C": {
+        "mean_wikitext_ppl": 67.4,
+        "ci_95": [
+          65.9,
+          68.9
+        ]
+      },
+      "Model D": {
+        "mean_wikitext_ppl": 55.82,
+        "ci_95": [
+          54.6,
+          57.04
+        ]
+      }
+    }
+  }
+}

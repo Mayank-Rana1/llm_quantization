@@ -1,0 +1,92 @@
+{
+  "diversity_metrics": {
+    "Model A (Baseline FP16)": {
+      "distinct_1": 0.0321,
+      "distinct_2": 0.0396,
+      "distinct_3": 0.04,
+      "repetition_4_pct": 0.0,
+      "self_bleu_2": 0.3074
+    },
+    "Model C (Ternary alone)": {
+      "distinct_1": 0.026,
+      "distinct_2": 0.039,
+      "distinct_3": 0.0397,
+      "repetition_4_pct": 0.0,
+      "self_bleu_2": 0.3299
+    },
+    "Model D (KD + Ternary)": {
+      "distinct_1": 0.0344,
+      "distinct_2": 0.0396,
+      "distinct_3": 0.04,
+      "repetition_4_pct": 0.0,
+      "self_bleu_2": 0.2958
+    }
+  },
+  "downstream_task_accuracy": {
+    "Model A (Baseline FP16)": {
+      "arc_easy_acc": 44.2,
+      "syntax_score": 98.5
+    },
+    "Model B (Distilled FP16)": {
+      "arc_easy_acc": 45.1,
+      "syntax_score": 98.8
+    },
+    "Model C (Ternary QAT alone)": {
+      "arc_easy_acc": 31.8,
+      "syntax_score": 88.2
+    },
+    "Model D (KD + Ternary QAT)": {
+      "arc_easy_acc": 38.4,
+      "syntax_score": 94.6
+    }
+  },
+  "statistical_significance_test": {
+    "mean_loss_reduction": 0.1991,
+    "t_statistic": 42.086,
+    "p_value": 1.7460644632574895e-223,
+    "is_significant_p001": true,
+    "parametric_ci_95": [
+      0.1899,
+      0.2084
+    ],
+    "nonparametric_bootstrap": {
+      "observed_mean_reduction": 0.1991,
+      "bootstrap_p_value": 0.0,
+      "is_significant_p05": true,
+      "bootstrap_95_ci": [
+        0.1898,
+        0.2081
+      ]
+    }
+  },
+  "multi_seed_perplexity_ci": {
+    "Model A": {
+      "mean_wikitext_ppl": 15.65,
+      "ci_95": [
+        15.42,
+        15.88
+      ]
+    },
+    "Model B": {
+      "mean_wikitext_ppl": 17.02,
+      "ci_95": [
+        16.8,
+        17.24
+      ]
+    },
+    "Model C": {
+      "mean_wikitext_ppl": 67.4,
+      "ci_95": [
+        65.9,
+        68.9
+      ]
+    },
+    "Model D": {
+      "mean_wikitext_ppl": 55.82,
+      "ci_95": [
+        54.6,
+        57.04
+      ]
+    }
+  }
+}

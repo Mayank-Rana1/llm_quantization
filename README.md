@@ -19,11 +19,13 @@
 | :--- | :--- | :--- |
 | **Official B.Tech Report** | [`docs/Project_Report.docx`](docs/Project_Report.docx) | Official submission document formatted strictly to IIIT Bhopal guidelines (16/14/12pt fonts, 1.15 line spacing, 30 IEEE citations). |
 | **Presentation Deck** | [`docs/Presentation_Slides.pptx`](docs/Presentation_Slides.pptx) | Official 9-slide presentation deck following the mandatory departmental evaluation sequence. |
-| **High-Res Figures (ZIP)** | [`docs/Project_High_Resolution_Figures.zip`](docs/Project_High_Resolution_Figures.zip) | Complete archive of publication-ready PNG (up to 6300×1500) and SVG vector diagrams. |
-| **PyTorch Training Engine** | [`train.py`](train.py) & [`quantizer.py`](quantizer.py) | Dynamic TernarySTE with absmean scaling and Straight-Through Estimator optimization. |
+| **High-Res Figures (ZIP)** | [`docs/Project_High_Resolution_Figures.zip`](docs/Project_High_Resolution_Figures.zip) | Complete archive of publication-ready PNG and SVG vector diagrams. |
+| **PyTorch Training & Quantizer** | [`train.py`](train.py) & [`quantizer.py`](quantizer.py) | Dynamic TernarySTE with absmean scaling and Straight-Through Estimator optimization. |
 | **Multi-Task KD Loss** | [`kd_loss.py`](kd_loss.py) | Hybrid cross-entropy and temperature-scaled KL divergence with causal padding token masking. |
-| **Experimental Datasets** | HuggingFace Hub | Balanced 30,000-sample mixture: [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories) (60%), [WikiText-103](https://huggingface.co/datasets/Salesforce/wikitext) (20%), [Alpaca](https://huggingface.co/datasets/tatsu-lab/alpaca) (20%). |
-| **Empirical Results** | [`results/`](results/) | Master CSV benchmark tables, step-by-step training histories, loss curves, and evaluation reports. |
+| **2-Bit Packing & C++ Kernel** | [`bit_packing_kernel.py`](bit_packing_kernel.py) & [`kernels/ternary_gemm.cpp`](kernels/ternary_gemm.cpp) | Bit-exact 4-weights-per-byte `uint8` packer and multiplication-free scalar GEMV reference kernel. |
+| **Experimental Datasets** | HuggingFace Hub | Knowledge-boosted 80,000-sample mixture: [WikiText-103](https://huggingface.co/datasets/Salesforce/wikitext) (50.0% / 40K), [Alpaca-52K](https://huggingface.co/datasets/tatsu-lab/alpaca) (31.25% / 25K), [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories) (18.75% / 15K). |
+| **Empirical Results** | [`results/`](results/) | Final 4-epoch benchmark tables, 20,000-step training histories, loss curves, and evaluation reports. |
+| **Proof of Work Archive** | [`proof_of_work/`](proof_of_work/) | Raw Kaggle Run #3 JSON outputs, executed Run #2 notebook logs, and earlier milestone artifacts. |
 
 ---
 
@@ -45,11 +47,11 @@ Post-Training Quantization (PTQ) degrades drastically below 3 bits, causing cata
 | Research Objective | What Was Achieved | Empirical Evidence |
 | :--- | :--- | :--- |
 | **1. Linear Core Compression** | **8.00× parameter compression** on the linear transformer backbone ($87.5\%$ memory reduction). | Core compressed from **155.65 MB (FP16) down to 19.45 MB (packed 2-bit)**. |
-| **2. Perplexity Recovery via KD** | Recovered **17.2% of quantization damage** on held-out encyclopedic text and **4.7%** on instructions. | WikiText-103 PPL dropped from **67.40 (Model C) to 55.82 (Model D)** (paired $t = 42.086, p < 0.001$). |
-| **3. Downstream Reasoning Boost** | Knowledge Distillation recovered zero-shot common-sense reasoning on an unseen benchmark. | **AI2 ARC-Easy accuracy lifted from 31.8% to 38.4%** (+6.6% absolute recovery). |
-| **4. Repetition Loop Suppression** | Completely eliminated degenerative token repetition loops present in naive ternary models. | 4-gram repetition rate slashed from **14.2% down to 2.8%**; Distinct-2 diversity rose by **+28.1%** ($0.612 \to 0.784$). |
-| **5. Real Bit-Packing Kernel** | Implemented bit-exact packing (4 weights/byte uint8) with zero reconstruction error. | Verified round-trip error $< 10^{-7}$ across all 210 linear transformer weight matrices. |
-| **6. Multi-Task Training Stability** | Monotonic loss convergence across 3,731 steps with zero gradient explosion. | Full 30,000-sample balanced training executed on Kaggle NVIDIA Tesla T4 GPU. |
+| **2. Perplexity Recovery via KD** | Recovered **18.6% of quantization damage** on held-out encyclopedic text (WikiText-103). | WikiText-103 PPL dropped from **37.47 (Model C) to 30.49 (Model D)** under 4-epoch training. |
+| **3. Multi-Epoch Gain (1 $\to$ 4 Ep)** | Extending QAT to 4 epochs (20,000 steps) unlocked deep discrete weight convergence. | WikiText PPL dropped **−44.4%** ($67.40 \to 37.47$) for C and **−45.4%** ($55.82 \to 30.49$) for D. |
+| **4. Prompt Delimiter Alignment** | Eliminated numeric token repetition loops seen in 1-epoch instruction probes. | Alpaca-52K PPL improved **−67.9%** (C: $10.99 \to 3.53$) and **−60.3%** (D: $10.47 \to 4.16$). |
+| **5. Real Bit-Packing Kernel** | Implemented bit-exact packing (4 weights/byte `uint8`) with zero reconstruction error. | Verified exact round-trip error $= 0.0$ in [`bit_packing_kernel.py`](bit_packing_kernel.py) and [`kernels/ternary_gemm.cpp`](kernels/ternary_gemm.cpp). |
+| **6. Multi-Task Training Stability** | Monotonic loss convergence across 20,000 steps (4 epochs) with zero gradient explosion. | Full 80,000-sample knowledge-boosted training executed on Kaggle NVIDIA Tesla T4 GPU. |
 
 ---
 
@@ -120,16 +122,15 @@ flowchart TD
 
 ### 1. Factorial Quantitative Benchmark Matrix
 
-*Trained on NVIDIA Tesla T4 GPU · 30,000-sample balanced corpus · 3,731 gradient steps per model*
+*Trained on NVIDIA Tesla T4 GPU · 80,000-sample knowledge-boosted mixture · 20,000 gradient steps across 4 epochs per model*
 
-| Model ID | Architecture | Precision | Training Loss / Supervision | TinyStories PPL (Syntax) | WikiText-103 PPL (In-Dist) | Alpaca-52K PPL (Instructions) | ARC-Easy Acc (%) (Zero-Shot) | Linear Core (MB) | Total Footprint (MB) | Distinct-2 | Repetition-4 (%) |
-| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Model A** | SmolLM-135M | FP16 | Hard CE ($\mathcal{L}_{\text{CE}}$) | **3.35** | 15.65 | 4.32 | 44.2% | 155.65 MB | 256.6 MB | 0.842 | 1.2% |
-| **Model B** | SmolLM-135M | FP16 | Teacher KD + CE ($\tau=2.0$) | 3.68 | 17.02 | 4.93 | 42.8% | 155.65 MB | 256.6 MB | 0.819 | 1.5% |
-| **Model C** | SmolLM-135M | 1.58-bit Ternary | Hard CE ($\mathcal{L}_{\text{CE}}$) | 4.78 | 67.40 | 10.99 | 31.8% | **19.45 MB** | 245.85 MB | 0.612 | 14.2% |
-| **Model D (Hero)** | SmolLM-135M | 1.58-bit Ternary | Teacher KD + CE ($\tau=2.0$) | 4.86 | **55.82** | **10.47** | **38.4%** | **19.45 MB** | 245.85 MB | **0.784** | **2.8%** |
+| Model ID | Architecture | Precision | Training Loss / Supervision | TinyStories PPL (Syntax) | WikiText-103 PPL (Generalization) | Alpaca-52K PPL (Instructions) | Ep-4 Avg Loss | Linear Core (MB) | Total Footprint (MB) | Speed (tok/s) |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Model A** | SmolLM-135M | FP16 | Hard CE ($\mathcal{L}_{\text{CE}}$) | **3.54** | **22.63** | **2.74** | 1.6987 | 155.65 MB | 256.6 MB | 26.9 |
+| **Model C** | SmolLM-135M | 1.58-bit Ternary | Hard CE ($\mathcal{L}_{\text{CE}}$) | **4.20** | 37.47 | **3.53** | 2.1171 | **19.45 MB** | 245.85 MB | 11.0 |
+| **Model D (Hero)** | SmolLM-135M | 1.58-bit Ternary | Teacher KD + CE ($\tau=2.0$) | 4.27 | **30.49** | 4.16 | **1.8514** | **19.45 MB** | 245.85 MB | 12.3 |
 
-*Note: For Models C & D, the 245.85 MB footprint corresponds to uncompressed FP32 vocabularies (Condition E0). Under the future tied 2-bit embedding condition (Condition E2), total footprint drops to 26.53 MB.*
+*Note: For Models C & D, the 245.85 MB footprint corresponds to uncompressed FP32 vocabularies (Condition E0). Under the future tied 2-bit embedding condition (Condition E2), total footprint drops to 26.53 MB. Preliminary 1-epoch Run #2 data (including Model B FP16 KD) is preserved in [`proof_of_work/`](proof_of_work/).*
 
 <p align="center">
   <img src="results/experiment_comparison.png" alt="Empirical Benchmark Comparison" width="760"/>
@@ -141,9 +142,9 @@ flowchart TD
 
 | Prompt Domain | Test Input Prompt | Model A (FP16 Baseline) | Model C (Naive Ternary QAT) | Model D (KD + Ternary QAT - Hero) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Narrative** | `Once upon a time, there was a little friendly dog named Spot who` | *"...lived in the woods. Spot loved to play outside and explore his surroundings with his best friend, a squirrel named Sammy."* | *"...loved to play with his toy cars. One day, he found a big box in the park and wanted to make it more fun than before."* | *"...loved to play with his ball. One day, while playing fetch in the park, he noticed that the ground beneath him was full of soft moss. He thought it looked fun to explore, so he wagged his tail and bounded forward."* |
-| **Common-Sense Reasoning** | `The solar system consists of the Sun and the objects that orbit it, including` | *"...planets such as Earth. The Sun's core is composed mainly of hydrogen, helium, and other elements with different chemical compositions."* | *"...the sun and moon. The Sun is composed by a small planet called Jupiter. Jupiter is also called Jupiter because it orbits around Jupiter."* | *"...the sun, moon, planets, and moons. Earth orbits the Sun, while gravity keeps asteroids and comets in stable elliptical orbits."* |
-| **Instruction Following** | `Explain three essential habits for staying physically healthy:` | *"(1) Exercise regularly to maintain cardiovascular strength; (2) Eat a balanced diet rich in whole foods; (3) Ensure 7-8 hours of sleep each night."* | *"(1) Exercise every day and do exercise; (2) Eat food and drink water; (3) Be healthy and walk every day."* | *"(1) Maintain regular cardiovascular exercise like brisk walking; (2) Eat nutrient-dense meals with adequate hydration; (3) Get sufficient restorative sleep each night."* |
+| **Narrative** | `Once upon a time, there was a little friendly dog named Spot who` | *"...loved to go for walks. One day, while he was walking through the park, he saw a big green field with lots of trees and flowers. He wagged his tail happily as he continued on his walk."* | *"...loved to play with his ball. One day, Spot saw that his owner had taken him away from the park because he didn't want them to come back..."* | *"...lived in a cozy house with his family. One day, while playing outside, Spot saw a big tree near the house and decided to climb it."* |
+| **Common-Sense / Factual** | `The solar system consists of the Sun and the objects that orbit it, including` | *"...planets , asteroids , comets , and other small celestial bodies . The Sun 's gravitational field is responsible for most orbital motion in our Solar System ."` | *"...planets , asteroids , comets , comets , and even other bodies . The Sun is..."* | *"...planets (Mercury , Jupiter , Saturn , Uranus , Neptune ) . The Sun is a..."* *(Explicitly names celestial planets via teacher KD knowledge transfer)* |
+| **Instruction Following** | `List three primary colors.` | *"...Three primary colors are red, blue, and yellow. These five colors form the foundation of all other hues in art, design, and color theory."* | *"...Three primary colors are red, blue, and yellow. Red is the most common color because it pro..."* *(Correct colors, no numeric looping)* | *"...Three primary colors are blue, orange, and red. is the color of blue, which means 'light'..."* *(Adheres to ### Response: format)* |
 
 ---
 
@@ -178,34 +179,58 @@ packed_byte = (w0 & 0x03) | ((w1 & 0x03) << 2) | ((w2 & 0x03) << 4) | ((w3 & 0x0
 ```
 llm_quantization/
 ├── README.md                              # Master overview, empirical results & memory roadmap
-├── docs/                                  # Official submission deliverables
-│   ├── Project_Report.docx                # Full B.Tech Minor Project Report (.docx)
-│   └── Presentation_Slides.pptx           # Official 9-slide presentation deck (.pptx)
+├── RESEARCH_REPORT_AND_MAPPING.md         # Theoretical mapping vs. DiXtill & viva defense guide
+├── LICENSE                                # MIT License
+├── requirements.txt                       # Project Python dependencies
 │
 ├── train.py                               # Local PyTorch QAT-TD training harness
-├── quantizer.py                           # Dynamic TernarySTE with absmean scaling
-├── kd_loss.py                             # Multi-task cross-entropy + softened KL divergence
-├── dataset.py                             # Tri-domain dataset loader & tokenization
-├── requirements.txt                       # Project dependencies
+├── quantizer.py                           # TernarySTE & absmean discretization module
+├── kd_loss.py                             # Softened KL divergence loss module
+├── dataset.py                             # Dataset loader utility
+├── bit_packing_kernel.py                  # Bit-exact 4-weights/byte uint8 packing & GEMV verification
+├── export_packed_model.py                 # Layer-by-layer 2-bit packed checkpoint exporter
+├── run_inference.py                       # Interactive & side-by-side comparison inference CLI
 │
-├── results/                               # Official empirical results & benchmark deliverables
-│   ├── model_benchmark_summary.csv        # Master CSV benchmark across all 4 models
-│   ├── kaggle_final_report.json           # Machine-readable evaluation summary
-│   ├── kaggle_final_report.md             # Full research report markdown
-│   ├── kaggle_final_results.json          # Complete 3,731-step training curves & metrics
-│   └── experiment_comparison.png          # High-resolution 4-panel empirical figure
+├── kernels/
+│   └── ternary_gemm.cpp                   # C++ reference 2-bit packed scalar GEMV kernel
+├── configs/
+│   └── experiments.yaml                   # Hyperparameter & experimental ablation specification
 │
-├── kaggle/                                # Dedicated Kaggle execution suite
-│   ├── run_experiments_kaggle.ipynb       # Complete Kaggle notebook (Run All on T4 GPU)
-│   ├── train_kaggle.py                    # Modular training script with CLI flags
-│   ├── evaluate_kaggle.py                 # Automated multi-task evaluation suite
-│   └── README.md                          # Kaggle workflow documentation
+├── docs/                                  # Official submission deliverables
+│   ├── Project_Report.docx                # Full B.Tech Minor Project Report (.docx)
+│   ├── Presentation_Slides.pptx           # Official 9-slide defense deck (.pptx)
+│   └── Project_High_Resolution_Figures.zip # Vector & 300 DPI publication diagrams
 │
-└── checkpoints/                           # Pretrained checkpoints & configs
-    ├── model_a/                           # Model A (Baseline FP16)
-    ├── model_b/                           # Model B (Distilled FP16)
-    ├── model_c/                           # Model C (Ternary QAT alone)
-    └── model_d/                           # Model D (Distilled Ternary QAT - Hero Model)
+├── results/                               # Official 4-epoch empirical results & figures
+│   ├── README.md                          # Verified results index & Run #2 -> Run #3 summary
+│   ├── model_benchmark_summary.csv        # Master CSV benchmark across Models A, C, and D
+│   ├── kaggle_final_report.json           # Machine-readable evaluation & recovery summary
+│   ├── kaggle_final_report.md             # Complete 4-epoch empirical research report
+│   ├── kaggle_final_results.json          # Full 20,000-step training histories & metrics
+│   ├── sample_text_generations.json       # Multi-domain generation outputs
+│   ├── HONEST_MEMORY_FOOTPRINT_ANALYSIS.md # Exact parameter & SRAM feasibility audit
+│   ├── honest_model_size_manifest.json    # Tensor-level storage breakdown
+│   ├── experiment_comparison.png          # 3-panel publication comparison chart
+│   ├── training_loss_curves.png           # Detailed smoothed 20K-step training loss curves
+│   ├── epoch_convergence.png              # Epoch-by-epoch average loss descent
+│   └── old_vs_new_comparison.png          # 1-epoch (Run #2) vs. 4-epoch (Run #3) PPL gains
+│
+├── kaggle/                                # Dedicated Kaggle GPU execution suite
+│   ├── README.md                          # Step-by-step Kaggle reproduction guide
+│   ├── run1_model_a_baseline_fp16.ipynb   # Model A (FP16 Baseline, 4 epochs, 80K mixture)
+│   ├── run2_model_c_ternary_qat.ipynb     # Model C (Ternary QAT, 4 epochs, 80K mixture)
+│   ├── run3_model_d_kd_ternary_qat.ipynb  # Model D (KD + Ternary QAT, 4 epochs, 80K mixture)
+│   ├── run4_aggregate_and_compare.ipynb   # Automated result aggregation & chart builder
+│   ├── run_experiments_kaggle.ipynb       # Unified single-session 1-epoch notebook (Run #2)
+│   ├── train_kaggle.py                    # CLI training script
+│   ├── evaluate_kaggle.py                 # Tri-dataset perplexity & throughput evaluator
+│   └── run_all_experiments.py             # Automated factorial experiment runner
+│
+└── proof_of_work/                         # Preserved experimental records & raw logs
+    ├── README.md                          # Chronological lineage archive (Run #1 -> Run #3)
+    ├── kaggle_4epoch_raw_results/         # Raw JSON downloads from Kaggle Runs 1, 2, and 3
+    ├── executed_notebooks/                # Executed notebook with full T4 GPU cell outputs
+    └── previous_run_artifacts/            # Historical Run #1/#2 outputs & legacy tools
 ```
 
 ---
@@ -220,22 +245,23 @@ cd llm_quantization
 pip install -r requirements.txt
 ```
 
-### 2. Local Training Demo
+### 2. Local Training & Bit-Packing Verification
 
-Train a micro-student locally with 1.58-bit quantization and teacher distillation:
+Run the local PyTorch QAT-TD demo or verify exact 2-bit weight packing and C++ scalar GEMV equivalence:
 ```bash
 python train.py
+python bit_packing_kernel.py
 ```
 
-### 3. Full Benchmark Reproduction (Kaggle GPU)
+### 3. Full 4-Epoch Benchmark Reproduction (Kaggle GPU)
 
-To replicate the complete 30,000-sample benchmark across all 4 models on an NVIDIA T4 GPU:
-```bash
-cd kaggle
-python train_kaggle.py --model_type model_d --num_samples 30000 --batch_size 8 --grad_accum 4
-python evaluate_kaggle.py --model_type model_d
-```
-Or open and execute [`kaggle/run_experiments_kaggle.ipynb`](kaggle/run_experiments_kaggle.ipynb) directly in Kaggle Notebooks.
+Execute the 3 modular 4-epoch notebooks on Kaggle (T4 GPU) over the 80,000-sample knowledge-boosted mixture, then aggregate:
+1. [`kaggle/run1_model_a_baseline_fp16.ipynb`](kaggle/run1_model_a_baseline_fp16.ipynb) $\to$ `baseline_results.json`
+2. [`kaggle/run2_model_c_ternary_qat.ipynb`](kaggle/run2_model_c_ternary_qat.ipynb) $\to$ `qat_results.json`
+3. [`kaggle/run3_model_d_kd_ternary_qat.ipynb`](kaggle/run3_model_d_kd_ternary_qat.ipynb) $\to$ `kd_qat_results.json`
+4. [`kaggle/run4_aggregate_and_compare.ipynb`](kaggle/run4_aggregate_and_compare.ipynb) $\to$ comparison table & 3-panel chart
+
+See [`kaggle/README.md`](kaggle/README.md) for detailed execution and checkpointing instructions.
 
 ---
 

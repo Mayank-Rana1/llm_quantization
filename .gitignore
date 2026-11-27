@@ -1,15 +1,30 @@
-trained_student/
+# Python & Environment Artifacts
+__pycache__/
+*.py[cod]
+venv/
+.cph/
+scratch/
+*.bak
+*.log
+*.tmp
+
+# Heavy Model Weights, Binary Checkpoints & Caches
 *.safetensors
 *.bin
 *.pt
 *.ckpt
-__pycache__/
-venv/
-*.pyc
-.cph/
-scratch/
+*.pth
+checkpoints/
+trained_student/
+ternary_student/
+proof_of_work/legacy_local_checkpoints/
 
-# Ignore all docs/reports/slides globally, then whitelist docs/ folder
+# Local Report Generator Helpers & Old Document Drafts
+scripts/
+proof_of_work/legacy_report_drafts/
+proof_of_work/presentation_decks/*.pptx
+
+# Generated Office/Web Artifacts Outside Official docs/
 *.pdf
 *.docx
 *.docs
@@ -18,41 +33,9 @@ scratch/
 *.zip
 !docs/
 !docs/**
-
-# Local-only folders and files
-report/
-output/
-PPT_README.md
-PERSONAL_README.md
-run_inference.py
-test_spellcheck.docx
-test_zwsp.docx
-
-# Report generation and document compilation scripts
-build_*.py
-generate_*.py
-compile_*.py
-make_html_report.py
-report_content.py
-report_sections_*.py
-present.py
-
-# Experimental/internal scripts (not for GitHub submission)
-benchmark_packing_and_metrics.py
-bit_packing_kernel.py
-export_packed_model.py
-extended_evaluation_suite.py
-configs/
-kernels/
-checkpoints/test_packed_manifest.json
-results/HONEST_MEMORY_FOOTPRINT_ANALYSIS.md
-results/extended_evaluation_results.json
-results/honest_model_size_manifest.json
-# Deliverable archives (keep only figures zip tracked)
 docs/llm_quantization_code.zip
 docs/llm_quantization_full_project.zip
-*.ipynb_checkpoints
-*executed.ipynb
-run_experiments_kaggle.ipynb
 
-results/unified_benchmark_results.json
+# Jupyter Checkpoints
+*.ipynb_checkpoints
+.ipynb_checkpoints/

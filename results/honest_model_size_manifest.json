@@ -1,0 +1,87 @@
+{
+  "parameters": {
+    "core_linear_params": 77824000,
+    "embed_tokens_params": 28311552,
+    "lm_head_params": 28311552
+  },
+  "configurations": [
+    {
+      "id": "config_fp32_baseline",
+      "name": "Full FP32 Baseline (Untied)",
+      "core_mb": 296.88,
+      "embed_mb": 108.0,
+      "head_mb": 108.0,
+      "total_storage_mb": 512.88,
+      "fits_in_32mb_sram": false,
+      "fits_in_64mb_sram": false,
+      "fits_in_128mb_sram": false,
+      "fits_in_256mb_dram": false,
+      "honest_conclusion": "Requires 128 MB or 256 MB DRAM. Does NOT fit in 32 MB / 64 MB SRAM."
+    },
+    {
+      "id": "config_fp16_baseline",
+      "name": "Standard FP16 Baseline (Untied)",
+      "core_mb": 148.44,
+      "embed_mb": 54.0,
+      "head_mb": 54.0,
+      "total_storage_mb": 256.44,
+      "fits_in_32mb_sram": false,
+      "fits_in_64mb_sram": false,
+      "fits_in_128mb_sram": false,
+      "fits_in_256mb_dram": false,
+      "honest_conclusion": "Requires 128 MB or 256 MB DRAM. Does NOT fit in 32 MB / 64 MB SRAM."
+    },
+    {
+      "id": "config_present_qat_fp32_embeddings",
+      "name": "Present QAT Setup (Model C/D: 2-bit Core, FP32 Untied Embeddings & Head)",
+      "core_mb": 18.55,
+      "embed_mb": 108.0,
+      "head_mb": 108.0,
+      "total_storage_mb": 234.55,
+      "fits_in_32mb_sram": false,
+      "fits_in_64mb_sram": false,
+      "fits_in_128mb_sram": false,
+      "fits_in_256mb_dram": true,
+      "honest_conclusion": "Requires 128 MB or 256 MB DRAM. Does NOT fit in 32 MB / 64 MB SRAM."
+    },
+    {
+      "id": "config_qat_fp16_embeddings_tied",
+      "name": "Practical Edge Artifact (2-bit Core, Tied FP16 Embeddings)",
+      "core_mb": 18.55,
+      "embed_mb": 54.0,
+      "head_mb": 0.0,
+      "total_storage_mb": 72.55,
+      "fits_in_32mb_sram": false,
+      "fits_in_64mb_sram": false,
+      "fits_in_128mb_sram": true,
+      "fits_in_256mb_dram": true,
+      "honest_conclusion": "Requires 128 MB or 256 MB DRAM. Does NOT fit in 32 MB / 64 MB SRAM."
+    },
+    {
+      "id": "config_qat_all_2bit_untied",
+      "name": "Fully Quantized 2-bit (Core + Embeddings + Head Quantized, Untied)",
+      "core_mb": 18.55,
+      "embed_mb": 6.75,
+      "head_mb": 6.75,
+      "total_storage_mb": 32.05,
+      "fits_in_32mb_sram": false,
+      "fits_in_64mb_sram": true,
+      "fits_in_128mb_sram": true,
+      "fits_in_256mb_dram": true,
+      "honest_conclusion": "Requires 64 MB SRAM or shared system SRAM."
+    },
+    {
+      "id": "config_qat_all_2bit_tied",
+      "name": "Fully Quantized 2-bit & Tied (Core + Tied Embeddings 2-bit)",
+      "core_mb": 18.55,
+      "embed_mb": 6.75,
+      "head_mb": 0.0,
+      "total_storage_mb": 25.3,
+      "fits_in_32mb_sram": true,
+      "fits_in_64mb_sram": true,
+      "fits_in_128mb_sram": true,
+      "fits_in_256mb_dram": true,
+      "honest_conclusion": "Fits directly in 32 MB on-chip ultra-low-power SRAM."
+    }
+  ]
+}

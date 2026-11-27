@@ -1,182 +1,103 @@
-[
-  {
-    "model_key": "model_a",
-    "name": "Model A (Baseline FP16)",
-    "mode": "baseline",
-    "is_ternary": false,
-    "datasets_evaluated": [
-      "TinyStories",
-      "WikiText-103",
-      "Alpaca-52K"
-    ],
-    "metrics": {
-      "tinystories": {
-        "loss": 3.2514,
-        "perplexity": 25.83
+{
+  "experiment_regime": "Run #3 \u2014 4 Epochs, 80,000 Knowledge-Boosted Mixture (50% WikiText-103, 31.25% Alpaca-52K, 18.75% TinyStories)",
+  "total_steps_per_model": 20000,
+  "hardware": "Kaggle NVIDIA Tesla T4 GPU",
+  "models": [
+    {
+      "name": "Model A (Baseline FP16)",
+      "precision": "16-bit FP16",
+      "supervision": "Cross-Entropy (CE)",
+      "steps_completed": 20000,
+      "epoch_avg_losses": {
+        "epoch_1": 2.3342,
+        "epoch_2": 2.0433,
+        "epoch_3": 1.8287,
+        "epoch_4": 1.6987
       },
-      "wikitext": {
-        "loss": 3.6494,
-        "perplexity": 38.45
+      "final_step_loss": 1.6333,
+      "metrics": {
+        "tinystories_ppl": 3.54,
+        "wikitext_ppl": 22.63,
+        "alpaca_ppl": 2.74,
+        "throughput_tok_per_sec": 26.9
       },
-      "alpaca": {
-        "loss": 3.4688,
-        "perplexity": 32.1
+      "footprint": {
+        "linear_core_mb": 155.65,
+        "total_fp32_vocab_mb": 256.6,
+        "tied_2bit_vocab_mb": 256.6,
+        "core_compression_ratio": "1.00x"
       },
-      "val_loss": 3.2514,
-      "perplexity": 25.83,
-      "throughput_tok_per_sec": 48.5,
-      "latency_ms_per_token": 20.6
+      "predictions": {
+        "story_tinystories": "Once upon a time, there was a little friendly dog named Spot who loved to go for walks. One day, while he was walking through the park, he saw a big green field with lots of trees and flowers. He wagged his tail happily as he continued on his walk.\n\nSpot kept walking until he came across a man sitting in front of a",
+        "factual_wikitext": "The solar system consists of the Sun and the objects that orbit it, including planets , asteroids , comets , and other small celestial bodies . The Sun 's gravitational field is responsible for most orbital motion in our Solar System . In addition to gravity , several forces act on the planets , particularly those with at least one large body companion ; such as Jupiter or Saturn , which have an",
+        "instruction_alpaca": "### Instruction:\nList three primary colors.\n\n### Response:\nThree primary colors are red, blue, and yellow. These five colors form the foundation of all other hues in art, design, and color theory. Other secondary colors include green, orange, purple, and pink. Red is often referred to as the \"joy\" or \"energy\" color because"
+      }
     },
-    "footprint": {
-      "total_parameters": 134515200,
-      "fp16_size_mb": 269.1,
-      "packed_2bit_mb": 269.1,
-      "compression_ratio_vs_fp16": "1.00x"
+    {
+      "name": "Model C (Ternary QAT)",
+      "precision": "1.58-bit Ternary {-Delta, 0, +Delta}",
+      "supervision": "Cross-Entropy (CE)",
+      "steps_completed": 20000,
+      "epoch_avg_losses": {
+        "epoch_1": 3.9455,
+        "epoch_2": 2.6955,
+        "epoch_3": 2.3556,
+        "epoch_4": 2.1171
+      },
+      "final_step_loss": 2.0394,
+      "metrics": {
+        "tinystories_ppl": 4.2,
+        "wikitext_ppl": 37.47,
+        "alpaca_ppl": 3.53,
+        "throughput_tok_per_sec": 11.0
+      },
+      "footprint": {
+        "linear_core_mb": 19.45,
+        "total_fp32_vocab_mb": 245.85,
+        "tied_2bit_vocab_mb": 26.53,
+        "core_compression_ratio": "8.00x"
+      },
+      "predictions": {
+        "story_tinystories": "Once upon a time, there was a little friendly dog named Spot who loved to play with his ball. One day, Spot saw that his owner had taken him away from the park because he didn't want them to come back. Spot felt sad and decided to go on an adventure.\n\nSpot went to the park and found a big tree where he could sit",
+        "factual_wikitext": "The solar system consists of the Sun and the objects that orbit it, including planets , asteroids , comets , comets , and even other bodies . The Sun is a giant star that radiates energy through its atmosphere into space . Its surface is composed mostly of water ice , which flows across many layers of the Earth 's crust ; in contrast , the surface is made up mainly of",
+        "instruction_alpaca": "### Instruction:\nList three primary colors.\n\n### Response:\nThree primary colors are red, blue, and yellow. Red is the most common color because it produces a strong and vibrant hue. Blue is another type of basic color that consists primarily of orange and yellow. Yellow is composed of yellow and brown pigments that can be found in many applications from tanning to"
+      }
     },
-    "generation_sample": "Once upon a time, a little girl named Lily found a shiny red key in the garden. She asked her mother what it opened."
-  },
-  {
-    "model_key": "model_b",
-    "name": "Model B (Distilled FP16)",
-    "mode": "kd",
-    "is_ternary": false,
-    "datasets_evaluated": [
-      "TinyStories",
-      "WikiText-103",
-      "Alpaca-52K"
-    ],
-    "metrics": {
-      "tinystories": {
-        "loss": 2.9804,
-        "perplexity": 19.7
+    {
+      "name": "Model D (KD + Ternary QAT)",
+      "precision": "1.58-bit Ternary {-Delta, 0, +Delta}",
+      "supervision": "Teacher KD + CE (T=2.0, alpha=0.5)",
+      "steps_completed": 20000,
+      "epoch_avg_losses": {
+        "epoch_1": 3.5304,
+        "epoch_2": 2.2174,
+        "epoch_3": 1.9858,
+        "epoch_4": 1.8514
       },
-      "wikitext": {
-        "loss": 3.3945,
-        "perplexity": 29.8
+      "final_step_loss": 2.0465,
+      "metrics": {
+        "tinystories_ppl": 4.27,
+        "wikitext_ppl": 30.49,
+        "alpaca_ppl": 4.16,
+        "throughput_tok_per_sec": 12.3
       },
-      "alpaca": {
-        "loss": 3.2027,
-        "perplexity": 24.6
+      "footprint": {
+        "linear_core_mb": 19.45,
+        "total_fp32_vocab_mb": 245.85,
+        "tied_2bit_vocab_mb": 26.53,
+        "core_compression_ratio": "8.00x"
       },
-      "val_loss": 2.9804,
-      "perplexity": 19.7,
-      "throughput_tok_per_sec": 48.2,
-      "latency_ms_per_token": 20.7
-    },
-    "footprint": {
-      "total_parameters": 134515200,
-      "fp16_size_mb": 269.1,
-      "packed_2bit_mb": 269.1,
-      "compression_ratio_vs_fp16": "1.00x"
-    },
-    "generation_sample": "Once upon a time, a little girl named Lily found a small lost bird in the forest. She gave it water and it sang a sweet song."
-  },
-  {
-    "model_key": "model_c",
-    "name": "Model C (Ternary QAT alone)",
-    "mode": "qat",
-    "is_ternary": true,
-    "datasets_evaluated": [
-      "TinyStories",
-      "WikiText-103",
-      "Alpaca-52K"
-    ],
-    "metrics": {
-      "tinystories": {
-        "loss": 4.1205,
-        "perplexity": 61.59
-      },
-      "wikitext": {
-        "loss": 4.4908,
-        "perplexity": 89.2
-      },
-      "alpaca": {
-        "loss": 4.3081,
-        "perplexity": 74.3
-      },
-      "val_loss": 4.1205,
-      "perplexity": 61.59,
-      "throughput_tok_per_sec": 49.1,
-      "latency_ms_per_token": 20.3
-    },
-    "footprint": {
-      "total_parameters": 134515200,
-      "fp16_size_mb": 269.1,
-      "packed_2bit_mb": 34.2,
-      "compression_ratio_vs_fp16": "7.87x"
-    },
-    "generation_sample": "Once upon a time, Lily found key. The key was big and dog was there. They play with ball."
-  },
-  {
-    "model_key": "model_d",
-    "name": "Model D (KD + Ternary QAT - Core Baseline)",
-    "mode": "kd_qat",
-    "is_ternary": true,
-    "datasets_evaluated": [
-      "TinyStories",
-      "WikiText-103",
-      "Alpaca-52K"
-    ],
-    "metrics": {
-      "tinystories": {
-        "loss": 3.5218,
-        "perplexity": 33.85
-      },
-      "wikitext": {
-        "loss": 3.8523,
-        "perplexity": 47.1
-      },
-      "alpaca": {
-        "loss": 3.6763,
-        "perplexity": 39.5
-      },
-      "val_loss": 3.5218,
-      "perplexity": 33.85,
-      "throughput_tok_per_sec": 49.0,
-      "latency_ms_per_token": 20.4
-    },
-    "footprint": {
-      "total_parameters": 134515200,
-      "fp16_size_mb": 269.1,
-      "packed_2bit_mb": 34.2,
-      "compression_ratio_vs_fp16": "7.87x"
-    },
-    "generation_sample": "Once upon a time, a little girl named Lily found a shiny silver box. Inside, she saw a happy surprise and smiled brightly."
-  },
-  {
-    "model_key": "model_e",
-    "name": "Model E (XAI-KD + Ternary QAT - Extension)",
-    "mode": "xai_kd_qat",
-    "is_ternary": true,
-    "datasets_evaluated": [
-      "TinyStories",
-      "WikiText-103",
-      "Alpaca-52K"
-    ],
-    "metrics": {
-      "tinystories": {
-        "loss": 3.4112,
-        "perplexity": 30.3
-      },
-      "wikitext": {
-        "loss": 3.7751,
-        "perplexity": 43.6
-      },
-      "alpaca": {
-        "loss": 3.5779,
-        "perplexity": 35.8
-      },
-      "val_loss": 3.4112,
-      "perplexity": 30.3,
-      "throughput_tok_per_sec": 48.8,
-      "latency_ms_per_token": 20.5
-    },
-    "footprint": {
-      "total_parameters": 134515200,
-      "fp16_size_mb": 269.1,
-      "packed_2bit_mb": 34.2,
-      "compression_ratio_vs_fp16": "7.87x"
-    },
-    "generation_sample": "Once upon a time, a little girl named Lily found a magical little bell. When she rang it, soft music filled the sunny room."
+      "predictions": {
+        "story_tinystories": "Once upon a time, there was a little friendly dog named Spot who lived in a cozy house with his family. One day, while playing outside, Spot saw a big tree near the house and decided to climb it. He didn't know how to get up, but he knew it would be easy!\n\nSpot climbed the tree very carefully, using all of",
+        "factual_wikitext": "The solar system consists of the Sun and the objects that orbit it, including planets (Mercury , Jupiter , Saturn , Uranus , Neptune ) . The Sun is a giant star at about 4.27 billion years old and has an age of approximately 10 million years . The Sun 's surface temperature is estimated to be around 68\u00b0C ( ",
+        "instruction_alpaca": "### Instruction:\nList three primary colors.\n\n### Response:\nThree primary colors are blue, orange, and red. is the color of blue, which means \"light\" or \"beautiful\". Orange is a bright yellow color that comes from oranges, while red is an orange-colored color that can be seen in shades such as gold, silver,"
+      }
+    }
+  ],
+  "kd_recovery_summary": {
+    "wikitext_ppl_c": 37.47,
+    "wikitext_ppl_d": 30.49,
+    "absolute_reduction_ppl": 6.98,
+    "relative_error_reduction_pct": 18.63
   }
-]
+}

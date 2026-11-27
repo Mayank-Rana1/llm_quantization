@@ -1,0 +1,108 @@
+# ==============================================================================
+# configs/experiments.yaml - Master Replication & Ablation Matrix Configuration
+# ==============================================================================
+# Formally defines the experimental protocol for Quantization-Aware Ternary Distillation:
+#   - Run #2: Preliminary 1-epoch balanced 30K factorial baseline (Models A-D)
+#   - Run #3 (Final Production Run): 4-epoch 80K knowledge-boosted triad (Models A, C, D)
+#   - Embedding / Head precision conditions (FP32 vs Quantized vs Tied)
+#   - Ablation & PTQ reference grid documented for extended experimentation
+# ==============================================================================
+
+project:
+  name: "llm_quantization_starter_qat_kd"
+  student_model: "HuggingFaceTB/SmolLM-135M"
+  teacher_model: "HuggingFaceTB/SmolLM-360M-Instruct"
+  author: "Mayank Rana"
+  scholar_no: "24U021026"
+  institution: "IIIT Bhopal"
+
+# ------------------------------------------------------------------------------
+# Data Configuration (Final Run #3: 80,000 Knowledge-Boosted Tri-Dataset Mixture)
+# ------------------------------------------------------------------------------
+dataset_mixture:
+  total_samples: 80000
+  epochs: 4
+  gradient_steps_per_model: 20000
+  max_length: 128
+  batch_size: 16
+  train_split:
+    wikitext_103:
+      fraction: 0.50
+      samples: 40000
+      domain: "general_encyclopedic"
+      note: "Boosted from 20% to 50% to overcome tail-vocabulary capacity bottleneck"
+    alpaca_52k:
+      fraction: 0.3125
+      samples: 25000
+      domain: "instruction_following"
+      prompt_template: "### Instruction:\\n{instruction}\\n\\n### Response:\\n{output}"
+    tinystories:
+      fraction: 0.1875
+      samples: 15000
+      domain: "synthesized_narrative"
+
+  eval_splits:
+    tinystories_val:
+      domain: "in_distribution_narrative"
+      samples: 200
+    wikitext_103_val:
+      domain: "generalization_encyclopedic"
+      samples: 200
+    alpaca_52k_eval:
+      domain: "instruction_eval"
+      samples: 200
+
+# ------------------------------------------------------------------------------
+# Experiment Families & Measured Status
+# ------------------------------------------------------------------------------
+experiment_families:
+
+  # 1. Core Empirical Triad (Run #3 Completed on NVIDIA Tesla T4 GPU)
+  core_triad_4epoch_benchmarks:
+    retraining_required: false
+    status: "completed_4_epochs_80k_on_t4"
+    models:
+      model_a_baseline_fp16:
+        quantized: false
+        kd_enabled: false
+        alpha: 1.0
+        learning_rate: 1.0e-4
+        weight_decay: 0.01
+        scheduler: "cosine_with_5pct_warmup"
+      model_c_ternary_qat:
+        quantized: true
+        kd_enabled: false
+        alpha: 1.0
+        tau_over_delta: 0.7
+        learning_rate: 3.0e-4
+        weight_decay: 0.01
+        scheduler: "cosine_with_5pct_warmup"
+      model_d_kd_ternary_qat:
+        quantized: true
+        kd_enabled: true
+        alpha: 0.5
+        temperature: 2.0
+        tau_over_delta: 0.7
+        learning_rate: 3.0e-4
+        weight_decay: 0.01
+        scheduler: "cosine_with_5pct_warmup"
+
+  # 2. Preliminary 1-Epoch Reference (Run #2 - 30K Balanced Split, 3,731 Steps)
+  preliminary_run2_reference:
+    status: "completed_1_epoch_30k_archived_in_proof_of_work"
+    models: [model_a, model_b_distilled_fp16, model_c, model_d]
+
+  # 3. Temperature & Loss-Weight Design Hyperparameters
+  distillation_hyperparameters:
+    default_temperature: 2.0
+    tested_temperature_grid: [1.0, 2.0, 4.0]
+    default_alpha: 0.50
+    tested_alpha_grid: [0.25, 0.50, 0.75]
+    default_tau_over_delta: 0.70
+
+  # 4. Embedding & Head Precision Audit (BitNet b1.58 Protocol)
+  embedding_head_conditions:
+    conditions:
+      - condition_e0_active: "FP32 Embeddings & Untied FP32 Head (Core: 19.45 MB | Total: 245.85 MB)"
+      - condition_e1_future: "Quantized 2-bit Embeddings & Untied 2-bit Head (Total: 33.61 MB, Fits 64MB SRAM)"
+      - condition_e2_future: "Quantized 2-bit Embeddings & Tied 2-bit Head (Total: 26.53 MB, Fits 32MB SRAM)"
